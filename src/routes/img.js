@@ -9,6 +9,7 @@ export async function onRequestGet({ params, env }) {
   return new Response(value, {
     headers: {
       'Content-Type': metadata?.type || 'image/webp',
+      'Access-Control-Allow-Origin': '*',
       // nama file unik per upload, jadi aman di-cache lama
       'Cache-Control': 'public, max-age=31536000, immutable'
     }
